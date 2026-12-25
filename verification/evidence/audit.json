@@ -1,0 +1,20 @@
+{
+  "size": 16779264,
+  "sha256": "ff97a31c808132d09dcdcdb55e2a40b4569ead9de03337342e735b0b3d1a0bdf",
+  "baseline_sha256": "21f06804f52f073f3398796fca5ee009d63ce65bb1373ec089d3c3b2b1cdbdbe",
+  "nonpad_files": 606,
+  "unchanged_files": 603,
+  "changes_vs_v20": [
+    "Setup",
+    "Platform",
+    "AMITSE"
+  ],
+  "all_executable_code_unchanged_vs_v20": true,
+  "all_nonpad_addresses_unchanged": true,
+  "ifr_balanced": true,
+  "unchanged_setup_defaults": true,
+  "unchanged_capsule_header": true,
+  "same_uefiextract_messages": true,
+  "hardware_verified": false,
+  "new_vendor_signature": false
+}

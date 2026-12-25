@@ -1,0 +1,32 @@
+0x16E4D: 	Form FormId: 0x76, Title: "PCIe Slots" { 01 86 76 00 7B 04 }
+0x16E53: 		OneOf Prompt: "CPU Lane Type", Help: "CPU Lane Type", QuestionFlags: 0x10, QuestionId: 0x23E, VarStoreId: 0x1, VarOffset: 0x532, Flags: 0x10, Size: 8, Min: 0x0, Max: 0x1, Step: 0x0 { 05 91 01 0F 02 0F 3E 02 01 00 32 05 10 10 00 01 00 }
+0x16E64: 			OneOfOption Option: "CPU 40 Lane" Value: 0, Default, MfgDefault { 09 07 03 0F 30 00 00 }
+0x16E6B: 			OneOfOption Option: "CPU 28 Lane" Value: 1 { 09 07 04 0F 00 00 01 }
+0x16E72: 		End  { 29 02 }
+0x16E74: 		SuppressIf  { 0A 82 }
+0x16E76: 			EqIdVal QuestionId: 0x20A, Value: 0x0 { 12 06 0A 02 00 00 }
+0x16E7C: 			OneOf Prompt: "SLOT 5", Help: "Set Auto or split CPU PCIe lanes.", QuestionFlags: 0x10, QuestionId: 0x23F, VarStoreId: 0x1, VarOffset: 0x53B, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 05 91 BB 04 C7 04 3F 02 01 00 3B 05 10 10 00 FF 00 }
+0x16E8D: 				Default DefaultId: 0x0 Value: 255 { 5B 06 00 00 00 FF }
+0x16E93: 				OneOfOption Option: "Auto" Value: 255, MfgDefault { 09 07 76 03 20 00 FF }
+0x16E9A: 				OneOfOption Option: "x4x4" Value: 0 { 09 07 CC 04 00 00 00 }
+0x16EA1: 			End  { 29 02 }
+0x16EA3: 			Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 07 F7 13 00 00 00 }
+0x16EAA: 			OneOf Prompt: "SLOT 3 / SLOT 4", Help: "Set Auto or split CPU PCIe lanes.", QuestionFlags: 0x10, QuestionId: 0x240, VarStoreId: 0x1, VarOffset: 0x533, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 05 91 BF 04 C7 04 40 02 01 00 33 05 10 10 00 FF 00 }
+0x16EBB: 				Default DefaultId: 0x0 Value: 255 { 5B 06 00 00 00 FF }
+0x16EC1: 				OneOfOption Option: "Auto" Value: 255, MfgDefault { 09 07 76 03 20 00 FF }
+0x16EC8: 				OneOfOption Option: "x8 / x8" Value: 3 { 09 07 0B 17 00 00 03 }
+0x16ECF: 				OneOfOption Option: "x4x4 / x8" Value: 2 { 09 07 0C 17 00 00 02 }
+0x16ED6: 				OneOfOption Option: "x8 / x4x4" Value: 1 { 09 07 0D 17 00 00 01 }
+0x16EDD: 				OneOfOption Option: "x4x4 / x4x4" Value: 0 { 09 07 0E 17 00 00 00 }
+0x16EE4: 			End  { 29 02 }
+0x16EE6: 			Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 07 F7 13 00 00 00 }
+0x16EED: 			OneOf Prompt: "SLOT 1 / SLOT 2", Help: "Set Auto or split CPU PCIe lanes.", QuestionFlags: 0x10, QuestionId: 0x241, VarStoreId: 0x1, VarOffset: 0x537, Flags: 0x10, Size: 8, Min: 0x0, Max: 0xFF, Step: 0x0 { 05 91 C3 04 C7 04 41 02 01 00 37 05 10 10 00 FF 00 }
+0x16EFE: 				Default DefaultId: 0x0 Value: 255 { 5B 06 00 00 00 FF }
+0x16F04: 				OneOfOption Option: "Auto" Value: 255, MfgDefault { 09 07 76 03 20 00 FF }
+0x16F0B: 				OneOfOption Option: "x8 / x8" Value: 3 { 09 07 0B 17 00 00 03 }
+0x16F12: 				OneOfOption Option: "x4x4 / x8" Value: 1 { 09 07 0C 17 00 00 01 }
+0x16F19: 				OneOfOption Option: "x8 / x4x4" Value: 2 { 09 07 0D 17 00 00 02 }
+0x16F20: 				OneOfOption Option: "x4x4 / x4x4" Value: 0 { 09 07 0E 17 00 00 00 }
+0x16F27: 			End  { 29 02 }
+0x16F29: 			Subtitle Prompt: "", Help: "", Flags: 0x0 { 02 07 F7 13 00 00 00 }
+0x16F30: 		End  { 29 02 }

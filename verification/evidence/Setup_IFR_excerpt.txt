@@ -1,0 +1,5 @@
+0x26A9B: 		Subtitle Prompt: "BIOS 4001 | V2.2", Help: "", Flags: 0x0 { 02 87 8F 0A 00 00 00 }
+0x26AA2: 		End  { 29 02 }
+0x26AA4: 		Text Prompt: "BIOS Version", Help: "", Text: "N/A" { 03 08 96 0A 02 00 97 0A }
+0x26AAC: 		Text Prompt: "Build Date", Help: "", Text: "N/A" { 03 08 98 0A 02 00 99 0A }
+0x2F5DC: 		Ref Prompt: "PCIe Bifurcation      ", Help: "4001 | V2.2 | 2026-12-22            ", QuestionFlags: 0x0, QuestionId: 0x252, VarStoreId: 0x0, VarStoreInfo: 0xFFFF, FormId: 0x76, RefQuestionId: 0x0, FormSetGuid: EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9 { 0F 21 D5 01 DB 01 52 02 00 00 FF FF 00 76 00 00 00 43 D6 87 EC A4 EB B5 4B A1 E5 3F 3E 36 B2 0D A9 }

@@ -1,0 +1,31 @@
+{
+  "Setup": [
+    "0x2ccdd8",
+    "0x2ec0da",
+    840,
+    2,
+    64,
+    0,
+    "fb202591bb26f8349afdf5c1ac1c66ee1f6b7eda09dd405ae93d9f737e50dc07"
+  ],
+  "Platform": [
+    "0x325da8",
+    "0x33b4d8",
+    352,
+    1,
+    32,
+    512,
+    "ec8c574617a5e06f7c236fccaf5631cab752486feb92c98c3964026c6b3cd38c"
+  ],
+  "AMITSE": [
+    "0x6173b0",
+    "0x6ae429",
+    1280,
+    2,
+    64,
+    0,
+    "1638b3f06bef10d53e3195e69edf0540fc5c93332f972e5c7f718e157dc72191"
+  ],
+  "base": "21f06804f52f073f3398796fca5ee009d63ce65bb1373ec089d3c3b2b1cdbdbe",
+  "candidate": "ff97a31c808132d09dcdcdb55e2a40b4569ead9de03337342e735b0b3d1a0bdf"
+}

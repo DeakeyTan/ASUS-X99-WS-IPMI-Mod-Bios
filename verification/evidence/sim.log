@@ -1,0 +1,4 @@
+SLOT 1 / SLOT 2 0x537 {'Auto': 255, 'x8 / x8': 3, 'x4x4 / x8': 1, 'x8 / x4x4': 2, 'x4x4 / x4x4': 0}
+SLOT 3 / SLOT 4 0x533 {'Auto': 255, 'x8 / x8': 3, 'x4x4 / x8': 2, 'x8 / x4x4': 1, 'x4x4 / x4x4': 0}
+SLOT 5 0x53b {'Auto': 255, 'x4x4': 0}
+OK 800

@@ -1,4 +1,4 @@
-name: Verify and publish v2.2
+name: Publish verified v2.2
 on:
   push:
     branches: [main]
@@ -19,30 +19,50 @@ jobs:
       SHA256: ff97a31c808132d09dcdcdb55e2a40b4569ead9de03337342e735b0b3d1a0bdf
       TAG: v2.2
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - name: Reassemble and verify the exact firmware
+      - name: Fetch the exact main commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ${#GITHUB_SHA} == 64 ]]; then git init -q --object-format=sha256; else git init -q; fi
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags origin refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout -q -B main "$GITHUB_SHA"
+      - name: Reassemble the image and verify its length and SHA-256
         shell: bash
         run: |
           set -euo pipefail
           if [[ ! -f "$FILE" ]]; then
-            cat firmware/*.part* | gzip -dc > "$FILE"
+            cat firmware/firmware.gz.part* | gzip -dc > "$FILE"
           fi
+          test "$(stat -c %s "$FILE")" = 16779264
           echo "$SHA256  $FILE" | sha256sum -c -
           sha256sum -c SHA256SUMS
-      - name: Create the release once and compare both downloads
+      - name: Save the single image, publish once and compare both downloads
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          if [[ -f firmware/firmware.gz.part00 ]]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git rm -- firmware/firmware.gz.part*
+            git add -- "$FILE"
+            git commit -m "Store verified $TAG firmware as a single flashable file"
+            gh auth setup-git --hostname github.com
+            git push origin HEAD:refs/heads/main
+          fi
+          target=$(git rev-parse HEAD)
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" "$FILE" SHA256SUMS --target "$GITHUB_SHA" --title 'X99-WS/IPMI BIOS 4001 · PCIe Bifurcation V2.2' --notes-file RELEASE.md
+            gh release create "$TAG" "$FILE" SHA256SUMS --target "$target" --title 'X99-WS/IPMI BIOS 4001 · PCIe Bifurcation V2.2' --notes-file RELEASE.md
           fi
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = false
+          test "$(gh release view "$TAG" --json isPrerelease --jq .isPrerelease)" = false
+          test "$(git ls-remote --refs origin refs/tags/$TAG | cut -f1)" = "$target"
           mkdir downloaded
           gh release download "$TAG" -p "$FILE" -p SHA256SUMS -D downloaded
           cmp "$FILE" "downloaded/$FILE"
           cmp SHA256SUMS downloaded/SHA256SUMS
           (cd downloaded && sha256sum -c SHA256SUMS)
+          gh release view "$TAG" --json url,isPrerelease,assets
