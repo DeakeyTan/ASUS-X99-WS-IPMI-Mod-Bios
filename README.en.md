@@ -40,6 +40,12 @@ The adapter must route the second drive to the correct lanes. A single drive run
 
 Boot, menu and some link tests were performed with a 40-lane Xeon E5 v3. See the [simulation results](verification/evidence/sim.log) for offline coverage. A 28-lane CPU, every adapter and ten simultaneous drives across five slots have not been validated on hardware.
 
+## PCIe slot settings
+
+Open **Advanced → PCIe Slots**. The first two rows control the two pairs of slots. The third row controls SLOT 5. In this example, slots 1 through 4 each use x8, and slot 5 is split into two x4 links.
+
+[![BIOS PCIe Slots menu with both pairs set to x8 / x8 and SLOT 5 set to x4x4](docs/images/pcie-slots.webp)](docs/images/pcie-slots.webp)
+
 ## Flash with USB BIOS Flashback
 
 1. **Plan recovery.** Read the exact model on the board. Back up data and disk encryption recovery keys. Photograph SATA/RAID settings, boot mode, boot order, virtualization and PCIe settings. Label two separate USB drives, one stock and one modified. Both files must be called `X99WSI.CAP`. If booting from the second drive on a split card, first prepare another way to boot without bifurcation.

@@ -40,6 +40,12 @@
 
 本板已有 40 通道 Xeon E5 v3 的开机、菜单和部分链路测试。模拟测试覆盖的组合见 [测试记录](verification/evidence/sim.log)。28 通道 CPU、所有转接卡以及五槽同时连接十块盘均未完成实机验证。
 
+## PCIe 插槽设置截图
+
+在 **Advanced → PCIe Slots** 中，前两行分别设置两组插槽，第三行单独设置 SLOT 5。图中 SLOT 1 到 SLOT 4 各用 x8，SLOT 5 拆成两路 x4。
+
+[![BIOS 的 PCIe Slots 菜单，前两行均为 x8 / x8，SLOT 5 为 x4x4](docs/images/pcie-slots.webp)](docs/images/pcie-slots.webp)
+
 ## 用 USB BIOS Flashback 刷写
 
 1. **先准备退路。** 确认主板丝印，备份数据及磁盘加密恢复密钥，拍下 SATA/RAID、启动方式、引导顺序、虚拟化与 PCIe 配置。准备两只贴好标签的 U 盘，分别存放原版和修改版。两只盘上的文件都必须叫 `X99WSI.CAP`。如果系统盘依赖第二个拆分盘位，先准备不依赖拆分的启动方案。
